@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Info & Rute | Pesona Wisata Sirah Kencong</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <nav class="navbar">
+            <a href="index.html" class="brand-logo">Sirah Kencong</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="destinasi.html">Destinasi</a></li>
+                <li><a href="lingkungan.html">Edukasi Lingkungan</a></li>
+                <li><a href="info.html" class="active">Info & Rute</a></li>
+            </ul>
+        </nav>
+        <main class="container">
+            <section class="section-box">
+                <h2>Informasi Kunjungan & Rute</h2>
+                <div class="grid-3" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <span class="badge">Jam Operasional</span>
+                        <h3>07.00 - 17.00 WIB</h3>
+                        <p>Buka setiap hariWaktu terbaik berkunjung adalah pukul 07.00 – 10.00 WIB saat udara segar dan kabut pagi terlihat.</p>
+                    </div>
+                    <div class="card">
+                        <span class="badge">Rute Perjalanan</span>
+                        <h3>Via WLingi -Tegalasri</h3>
+                        <p>Dari Kota Blitar menuju Kecamatan Wlingi, lanjutkan ke arah utara melewati Desa Tegalasri hingga Desa Ngadirenggo (± 1,5 jam perjalanan).</p>
+                    </div>
+                    <div class="card">
+                        <span class="badge">Tiket & Parkir</span>
+                        <h3>Terjangkau & Ramah</h3>
+                        <p>Tiket masuk Rp10.000/orang. Parkir motor Rp3.000 dan parkir mobil Rp5.000.</p>
+                    </div>
+                </div>
+                <div style="border-top: 1px solid #CBD5CF; padding-top: 2rem;">
+                    <h3 style="color: #2D4F3E; margin-bottom: 1rem;">Kalkulator Estimasi Biaya Kunjungan</h3>
+                    <div class="form-group">
+                        <label for="jumlahOrang">Jumlah Pengunjung : </label>
+                        <input type="number" id="jumlahOrang" min="1" value="2">
+                    </div>
+                    <div class="form-group">
+                        <label for="kendaraan">Jenis Kendaraan : </label>
+                        <select id="kendaraan">
+                            <option value="3000">Sepeda Motor (Rp3000)</option>
+                            <option value="5000">Mobil (Rp5000)</option>
+                            <option value="0">Tanpa Kendaraan (Rp0)</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn-main" onclick="hitungBiaya()">Hitung Estimasi Biaya</button>
+                    <div id="hasilBiaya" class="result-box">
+                        Total Estimasi Biaya : Rp23.000
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <p>&copy;2026 Informasi Wisata Alam & Lingkungan Sirah Kencong, Blitar.</p>
+        </footer>
+        <script>
+            function hitungBiaya() {
+            const orang = parseInt(document.getElementById('jumlahOrang').value) || 0;
+            const parkir = parseInt(document.getElementById('kendaraan').value) || 0;
+            const hargaTiket = 10000;
+            if (orang < 1) {
+            document.getElementById('hasilBiaya').innerText = "Masukkan minimal 1 orang pengunjung.";
+        return;
+      }
+        const total = (orang * hargaTiket) + parkir;
+        document.getElementById('hasilBiaya').innerText = 
+        "Total Estimasi Biaya: Rp" + total.toLocaleString('id-ID') + 
+        " (" + orang + " tiket + parkir)";
+    }
+    </script>
+    </body>
+</html>
