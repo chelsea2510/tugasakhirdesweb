@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width device-width, initial-scale=1.0">
+        <title>Edukasi Lingkungan | Pesona Wisata Sirah Kencong Blitar</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    </head>
+    <body>
+
+        <nav class="navbar">
+            <a href="index.html" class="brand-logo">Sirah Kencong</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="destinasi.html">Destinasi</a></li>
+                <li><a href="lingkungan.html" class="active">Edukasi Lingkungan</a></li>
+                <li><a href="info.html">Info & Rute</a></li>
+            </ul>
+        </nav>
+
+        <main class="container">
+            <section class="section-box">
+                <h2>Jaga kelestarian alam Sirah Kencong</h2>
+                <p style="color: #6B9080; margin-top: 0.5rem;">
+                    Kawasan SirahKencong berada di zona penyangga ekosistem Gunung Kawi yang berfungsi sebagai daerah resapan air utama. Setiap pengunjung memiliki peran penting dalam menjaga kelestarian lingkungan sekitar.
+                </p>
+
+                <div class="grid-3">
+                    <div class="card">
+                        <span class="badge">Aturan 01</span>
+                        <h3>Bawa kembali sampahmu</h3>
+                        <p>Terapkan prinsip<em>Pack in, Pack out</em>Jangan meninggalkan sampah plastik, tisu basah, maupun puntung rokok di area kebun teh dan air terjun.</p>
+                    </div>
+                <div class="card">
+                    <span class="badge">Aturan 02</span>
+                    <h3>Jaga kemurnian mata air</h3>
+                    <p>Dilarang menggunakan sabun, sampo, atau bahan kimia di aliran sungai dan air terjun agar ekosistem air tetap bersih dan alami.</p>
+                </div>
+                <div style="margin-top: 2rem; padding: 1.5rem; background-color: #F6F8F5; border: 1px solid #CBD5CF; border-radius: 16px;">
+                    <h3 style="color: #2D4F3E; margin-bottom: 0.8rem;">Komitmen Wisata Ramah Lingkungan</h3>
+                    <label style="display: block; margin-bottom: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" class="eco-check"> Saya siap membawa kantong sampah pribadi.
+                    </label>
+                    <label style="display: block; margin-bottom: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" class="eco-check">Saya tidak akan merusak tanaman teh maupun situs candi.
+                    </label>
+                    <label style="display: block; margin-bottom: 1rem; cursor: pointer;">
+                        <input type="checkbox" class="eco-check">Saya ikut menjaga ketenangan dan kebersihan sumber mata air.
+                    </label>
+                    <div id="ecoStatus" class="result-box">Centang semua komitmen di atas sebelum berkunjung!</div>
+                </div>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2026 Informasi Wisata Alam & Lingkungan Sirah Kencong, Blitar.</p>
+        </footer>
+        <script>
+            $(document).ready(function(){
+                $('.eco-check').change(function(){
+                    const total = $('.eco-check').length;
+                    const checked = $('.eco-check:checked').length;
+
+                    if(checked == total){
+                        $('#ecoStatus').text('Terima kasih! Kamu siap menjadi wisatawan yang peduli kelestarian Sirah Kencong');
+                    } else {
+                        $('#ecoStatus').text('Komitmen terpenuhi: ' + checked + ' dari ' + total + ' poin.');
+                    }
+                });
+            });
+        </script>
+    </body>
+</html>

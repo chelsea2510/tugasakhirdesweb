@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Destinasi | Pesona Wisata Sirah Kencong Blitar</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    </head>
+    <body>
+
+        <nav class="navbar">
+            <a href="index.html" class="brand-logo">Sirah Kencong</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="destinasi.html" class="active">Destinasi</a></li>
+                <li><a href="lingkungan.html">Edukasi Lingkungan</a></li>
+                <li><a href="info.html">Info & Rute</a></li>
+            </ul>
+        </nav>
+
+        <main class="container">
+            <section class="section-box">
+                <h2>Eksplorasi Destinasi Utama</h2>
+                <p style="color: #6B9080;">Gunakan filter dibawah ini untuk menyaring spot wisata berdasarkan kategori.</p>
+
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all">Semua spot</button>
+                    <button class="filter-btn" data-filter="alam">Wisata alam</button>
+                    <button class="filter-btn" data-filter="sejarah">Edukasi & Sejarah</button>
+                    <button class="filter-btn" data-filter="aktivitas">Aktivitas</button>
+                </div>
+
+                <div class="grid-3">
+                    <div class="card spot-item" data-category="alam">
+                        <img src="img/kebun-teh.jpeg" alt="Kebun Teh Sirah Kencong">
+                        <span class="badge">Wisata Alam</span>
+                        <h3>Kebun Teh Sirah Kencong</h3>
+                        <p>Lanskap perkebunan teh luas di lereng Kawi dengan kabut pagi yang menenangkan</p>
+                        <button class="btn-main open-modal"
+                                data-title="Kebun Teh Sirah Kencong"
+                                data-desc="Perkebunan teh ini dikelola secara Berkelanjutan sejak era kolonial. Pengunjung dapat mmenikmati pemandangan hijau 360 derajat, udara tanpa polusi, serta mencicipi seduhan teh hitam asli Ken Tea">
+                            LIHAT DETAIL 
+                        </button>
+                    </div>
+                    <div class="card spot-item" data-category="sejarah">
+                        <img src="img/candi.jpg" alt="Candi Sirah Kencong">
+                        <span class="badge">Edukasi & Sejarah</span>
+                        <h3>Candi Sirah Kencong</h3>
+                        <p>Kompleks tiga candi batu yang menjadi saksi peradaban masa lampau di lereng gunung.</p>
+                        <button class="btn-main open-modal"
+                                data-title="Candi Sirah Kencong"
+                                data-desc="Candi Sirah Kencong terdiri dari tiga bangunan utama yang menghadap ke barat dengan relief khas pada bagian kakinya. Pengunjung wajib menjaga ketenangan dan tidak menyentuh struktur batu cagar budaya.">
+                            LIHAT DETAIL 
+                        </button>
+                    </div>
+
+                    <div class="card spot-item" data-category="alam">
+                        <img src="img/Air-Terjun-Sirah-Kencong.jpg" alt="Air Terjun Sirah Kencong">
+                        <span class="badge">Wisata Alam</span>
+                        <h3>Air Terjun Sirah Kencong</h3>
+                        <p>Aliran mata air pegunungan yang jernih dan dikelilingi vegetasi hutan alami.</p>
+                        <button class="btn-main open-modal" 
+                                data-title="Air Terjun Sirah Kencong" 
+                                data-desc="Berjarak sekitar 15 menit jalan kaki dari area parkir utama. Sumber airnya berasal langsung dari mata air Gunung Kawi yang sangat jernih dan menjadi sumber kehidupan warga sekitar.">
+                            Lihat Detail
+                         </button>
+                    </div>
+                    <div class="card spot-item" data-category="aktivitas">
+                        <img src="img/camping-ground.jpg" alt="Tea Walk dan Camping Ground">
+                        <span class="badge">Aktivitas</span>
+                        <h3>Tea Walk & Camping Ground</h3>
+                        <p>Jalur trekking ringan menyusuri kebun teh dan area berkemah ramah lingkungan.</p>
+                        <button class="btn-main open-modal" 
+                                data-title="Tea Walk & Camping Ground" 
+                                data-desc="Pengunjung dapat berjalan santai di jalur setapak perkebunan atau mendirikan tenda di area yang telah ditentukan dengan menerapkan prinsip Zero Waste (bawa turun kembali sampahmu).">
+                            Lihat Detail
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <div class="modal-overlay" id="spotModal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h3 id="modalTitle" style="color: #2D4F3E; margin-bottom: 0.8rem;">Judul Spot</h3>
+      <p id="modalDesc" style="color: #1E2623;"></p>
+    </div>
+  </div>
+  <footer>
+    <p>&copy; 2026 Informasi Wisata Alam & Lingkungan Sirah Kencong, Blitar.</p>
+  </footer>
+  <script>
+    $(document).ready(function() {
+      // 1. Filter Kategori Destinasi
+      $('.filter-btn').click(function() {
+        $('.filter-btn').removeClass('active');
+        $(this).addClass('active');
+
+        const kategori = $(this).attr('data-filter');
+        if (kategori === 'all') {
+          $('.spot-item').fadeIn(300);
+        } else {
+          $('.spot-item').hide();
+          $('.spot-item[data-category="' + kategori + '"]').fadeIn(300);
+        }
+      });
+      $('.open-modal').click(function() {
+        const title = $(this).data('title');
+        const desc = $(this).data('desc');
+        $('#modalTitle').text(title);
+        $('#modalDesc').text(desc);
+        $('#spotModal').css('display', 'flex').hide().fadeIn(250);
+      });
+      $('.close-modal, #spotModal').click(function(e) {
+        if (e.target !== this) return;
+        $('#spotModal').fadeOut(200);
+      });
+    });
+  </script>
+    </body>
+</html>
